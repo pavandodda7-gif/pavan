@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171a29">
+  <meta name="description" content="Our Little World — a family story told in photographs, memories and love.">
+  <title>Our Little World — A Family Keepsake</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the memories</a>
+  <header class="site-header" id="top">
+    <a class="brand" href="#top" aria-label="Our Little World home"><span class="brand-mark" aria-hidden="true">♡</span><span>our little <b>world</b></span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation"><span></span><span></span></button>
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+      <a href="#family">Our people</a><a href="#gallery">Memories</a><a href="#timeline">Our story</a><a href="#letters">Letters</a>
+      <a class="nav-surprise" href="#surprise">A little surprise <span aria-hidden="true">✦</span></a>
+    </nav>
+    <button class="music-toggle" type="button" aria-pressed="false" aria-label="Play background music"><span class="music-icon" aria-hidden="true">♫</span><span class="music-label">Play music</span></button>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-glow hero-glow-one" aria-hidden="true"></div><div class="hero-glow hero-glow-two" aria-hidden="true"></div>
+      <div class="hero-content">
+        <p class="eyebrow hero-eyebrow"><span></span> A keepsake made with love <span></span></p>
+        <h1 id="hero-title">Our Little<br><em>World.</em></h1>
+        <p class="hero-subtitle">Different hearts, one beautiful family.</p>
+        <p class="hero-description">A home for the faces, moments, and little things that mean everything. Made for us, and for all the love we share.</p>
+        <a class="button button-gold" href="#family">Enter our memories <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-collage" aria-label="A few favorite family photographs">
+        <figure class="hero-photo hero-photo-main"><img src="IMG_5044.jpeg" alt="A favorite family memory" fetchpriority="high"><figcaption>my favorite kind of day</figcaption></figure>
+        <figure class="hero-photo hero-photo-small"><img src="5802fa38-542d-4ea1-ae30-5ba2d0d5389f.jpeg" alt="A cherished moment together"><span class="photo-sticker" aria-hidden="true">♡</span></figure>
+        <div class="collage-note">together is<br>our favorite place</div>
+      </div>
+      <a class="hero-scroll" href="#family" aria-label="Scroll to family members"><span></span>SCROLL TO FEEL AT HOME</a>
+    </section>
+
+    <section class="section family-section" id="family" aria-labelledby="family-title">
+      <div class="section-heading reveal"><p class="eyebrow">The ones who make it ours</p><h2 id="family-title">My favorite people.</h2><p>Every face holds a thousand stories. Start with someone you love.</p></div>
+      <div class="member-grid" id="member-grid" aria-live="polite"></div>
+      <p class="edit-hint">Personalize names and messages in <code>assets/js/data.js</code>.</p>
+    </section>
+
+    <section class="gallery-section" id="gallery" aria-labelledby="gallery-title">
+      <div class="section gallery-inner">
+        <div class="section-heading section-heading-light reveal"><p class="eyebrow">Little moments, forever ours</p><h2 id="gallery-title">A gallery of us.</h2><p>Some memories never need a reason to be remembered.</p></div>
+        <div class="gallery-filters" role="group" aria-label="Filter family photos"><button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">All memories</button><button class="filter-button" type="button" data-filter="together" aria-pressed="false">Together</button><button class="filter-button" type="button" data-filter="everyday" aria-pressed="false">Everyday magic</button></div>
+        <div class="gallery-grid" id="gallery-grid"></div>
+      </div>
+    </section>
+
+    <section class="section timeline-section" id="timeline" aria-labelledby="timeline-title">
+      <div class="section-heading reveal"><p class="eyebrow">Then, now, always</p><h2 id="timeline-title">Our story, in little chapters.</h2><p>Life is made of ordinary days that become our favorite memories.</p></div>
+      <div class="timeline" id="timeline-list"></div>
+      <p class="edit-hint">Add real dates and moments in <code>assets/js/data.js</code>.</p>
+    </section>
+
+    <section class="surprise-section" id="surprise" aria-labelledby="surprise-title">
+      <div class="surprise-card reveal"><div class="surprise-sparkle" aria-hidden="true">✧</div><p class="eyebrow">A small surprise, just for you</p><h2 id="surprise-title">There’s something<br><em>I want you to know.</em></h2><p class="surprise-intro">Whenever you’re ready, open this little note.</p><button class="button button-light" id="reveal-surprise" type="button" aria-expanded="false" aria-controls="surprise-message">Open your surprise <span aria-hidden="true">♡</span></button><div class="surprise-message" id="surprise-message" hidden><p>Whatever changes, wherever life takes us, you will always be my people. Thank you for the loud laughs, the quiet comfort, the patience, and the love that asks for nothing in return. I carry a little piece of home with me because I carry all of you.</p><p class="signature">All my love, always <span aria-hidden="true">♥</span></p></div></div>
+      <div class="heart-field" id="heart-field" aria-hidden="true"></div>
+    </section>
+
+    <section class="section letters-section" id="letters" aria-labelledby="letters-title">
+      <div class="section-heading reveal"><p class="eyebrow">A few words from my heart</p><h2 id="letters-title">Letters for my people.</h2><p>Some things deserve to be said slowly, and kept somewhere safe.</p></div>
+      <div class="letter-grid" id="letter-grid"></div>
+    </section>
+
+    <section class="occasion-section" id="occasions" aria-labelledby="occasion-title"><div class="occasion-inner reveal"><div><p class="eyebrow">For every reason to celebrate</p><h2 id="occasion-title">The calendar is better<br>when we celebrate <em>together.</em></h2><p>Birthdays, anniversaries, milestones, and all the in-between days worth making special.</p></div><a class="button button-gold" href="mailto:YOUR_EMAIL@example.com?subject=A%20family%20celebration">Plan a little celebration <span aria-hidden="true">↗</span></a></div></section>
+  </main>
+  <footer class="site-footer"><a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true">♡</span><span>our little <b>world</b></span></a><p>Made with all my heart, for the people who make it whole.</p><a href="#top" class="back-top">Back to the beginning ↑</a><small>© <span id="year"></span> Our Little World</small></footer>
+
+  <audio id="background-music" src="birthday_song.html.mp3" loop preload="none"></audio>
+  <dialog class="lightbox" id="lightbox" aria-label="Photo viewer"><button class="lightbox-close" type="button" aria-label="Close photo viewer">×</button><button class="lightbox-prev" type="button" aria-label="Previous photo">←</button><figure><img alt=""><figcaption></figcaption></figure><button class="lightbox-next" type="button" aria-label="Next photo">→</button></dialog>
+  <dialog class="member-dialog" id="member-dialog" aria-labelledby="member-dialog-name"><button class="dialog-close" type="button" aria-label="Close profile">×</button><div class="member-dialog-content"></div></dialog>
+  <dialog class="letter-dialog" id="letter-dialog" aria-labelledby="letter-dialog-title"><button class="dialog-close" type="button" aria-label="Close letter">×</button><article class="letter-reading"></article></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
