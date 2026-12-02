@@ -3,93 +3,78 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#173a32">
-  <meta name="description" content="A heartfelt family surprise from an elder son and big brother.">
-  <title>For Amma, Nana &amp; Thammudu — Made With Love</title>
+  <meta name="theme-color" content="#183b34">
+  <meta name="description" content="A little love letter to Amma, Nana, and Thammudu, told through family memories.">
+  <title>For Amma, Nana &amp; Thammudu — With Love</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
   <style>
-    :root {
-      color-scheme: light;
-      --forest: #173a32;
-      --cream: #f7f3e9;
-      --paper: #fffdf7;
-      --ink: #20342e;
-      --muted: #6d7a70;
-      --coral: #e78369;
-      --serif: "DM Serif Display", Georgia, serif;
-      --sans: "DM Sans", Arial, sans-serif;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { margin: 0; color: var(--ink); background: var(--cream); font-family: var(--sans); }
-    .hero { min-height: 58vh; display: grid; place-items: center; padding: 80px 24px; text-align: center; color: var(--paper); background: var(--forest); }
-    .hero-inner { width: min(760px, 100%); }
-    .eyebrow { margin: 0 0 18px; color: #e8bb6c; font-size: .75rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
-    h1 { margin: 0; font: clamp(3rem, 9vw, 6.5rem)/.98 var(--serif); }
-    h1 em { color: #e8bb6c; font-weight: 400; }
-    .hero-copy { max-width: 580px; margin: 24px auto 0; color: #f7f3e9cc; font-size: 1.05rem; line-height: 1.8; }
-    .memories { padding: clamp(64px, 9vw, 112px) 24px; }
-    .section-inner { width: min(1080px, 100%); margin: 0 auto; }
-    .section-heading { margin: 0 0 12px; font: clamp(2.4rem, 6vw, 4rem)/1.05 var(--serif); text-align: center; }
-    .section-intro { margin: 0 auto 42px; color: var(--muted); line-height: 1.7; text-align: center; }
-    .photo-groups { display: grid; gap: 30px; }
-    .photo-group { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-    .photo-group-title { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
-    figure { min-width: 0; margin: 0; }
-    .photo { overflow: hidden; aspect-ratio: 4 / 3; border-radius: 12px; background: #e9e2d4; box-shadow: 0 12px 30px #173a3214; }
-    .photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
-    .photo figcaption { padding: 10px 2px 0; color: var(--muted); font-size: .82rem; }
-    .more-memories { margin-top: 54px; }
-    .more-memories h3 { margin: 0 0 18px; font: 1.8rem var(--serif); text-align: center; }
-    .more-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; max-width: 700px; margin: 0 auto; }
-    footer { padding: 28px 20px 36px; color: var(--muted); font-size: .8rem; text-align: center; }
-    footer span { color: var(--coral); }
-    @media (max-width: 640px) {
-      .hero { min-height: 52vh; }
-      .photo-group { grid-template-columns: 1fr; gap: 22px; }
-      .photo { aspect-ratio: 4 / 3; }
-      .more-grid { grid-template-columns: 1fr; }
-    }
+    :root{--forest:#183b34;--cream:#f7f3e9;--paper:#fffdf8;--ink:#20352f;--muted:#6d7b72;--gold:#e4bd70;--rose:#dc806c;--line:#e9e1d3;--serif:"DM Serif Display",Georgia,serif;--sans:"DM Sans",Arial,sans-serif}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans)}
+    .hero{position:relative;min-height:76vh;display:grid;place-items:center;overflow:hidden;padding:88px 24px;text-align:center;background:radial-gradient(ellipse at 50% 20%,#2d5a4d 0,var(--forest) 64%);color:var(--paper)}
+    .hero:before,.hero:after{position:absolute;width:240px;height:240px;border:1px solid #ffffff20;border-radius:50%;content:""}.hero:before{top:-130px;left:-80px}.hero:after{right:-100px;bottom:-150px;width:340px;height:340px}
+    .hero-inner{position:relative;z-index:1;max-width:820px}.eyebrow,.group-kicker{font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase}.eyebrow{color:var(--gold)}
+    h1{margin:22px 0;font:400 clamp(3.2rem,8vw,6.8rem)/.98 var(--serif)}h1 em{color:var(--gold);font-weight:400}.hero-message{max-width:650px;margin:0 auto;color:#fffdf0d9;font-size:clamp(1rem,2vw,1.15rem);line-height:1.9}
+    .scroll-link{display:inline-block;margin-top:32px;padding:13px 22px;border:1px solid #ffffff66;border-radius:999px;color:var(--paper);font-size:.86rem;text-decoration:none;transition:background .2s,color .2s}.scroll-link:hover{background:var(--paper);color:var(--forest)}
+    main{padding:80px 20px 100px}.content{width:min(1120px,100%);margin:auto}.intro{text-align:center;margin:0 auto 56px}.intro .eyebrow{color:var(--rose)}.intro h2{max-width:760px;margin:12px auto;font:400 clamp(2.4rem,5vw,4.4rem)/1.08 var(--serif)}.intro p{max-width:650px;margin:16px auto 0;color:var(--muted);line-height:1.8}
+    .memory-group{margin:34px 0;padding:clamp(20px,4vw,40px);border:1px solid var(--line);border-radius:24px;background:var(--paper);box-shadow:0 16px 42px #2843370a}.group-heading{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:22px}.group-kicker{margin:0 0 7px;color:var(--rose)}.group-heading h3{margin:0;font:400 clamp(1.7rem,3vw,2.4rem)/1.15 var(--serif)}.group-note{margin:0;color:var(--muted);font-size:.85rem}
+    .photo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.photo-card{overflow:hidden;margin:0;border-radius:14px;background:#eee7da}.photo-card img{display:block;width:100%;height:100%;min-height:220px;aspect-ratio:4/3;object-fit:cover;transition:transform .35s ease}.photo-card:hover img{transform:scale(1.035)}
+    .letter{max-width:850px;margin:66px auto 54px;padding:clamp(26px,5vw,54px);border-radius:22px;background:var(--forest);color:var(--paper);text-align:center}.letter .eyebrow{color:var(--gold)}.letter h3{margin:10px 0 20px;font:400 clamp(2.1rem,4vw,3.3rem)/1.1 var(--serif)}.letter p{max-width:700px;margin:12px auto;color:#fffdf0dc;font-size:1rem;line-height:1.9}.letter .signoff{margin-top:24px;color:var(--gold);font:italic 1.35rem var(--serif)}
+    .last-moments{margin-top:50px}.last-moments h3{margin:0 0 22px;text-align:center;font:400 2rem var(--serif)}.last-moments .photo-grid{max-width:760px;margin:auto;grid-template-columns:repeat(2,minmax(0,1fr))}.last-moments .photo-card img{aspect-ratio:5/4}
+    footer{padding:28px 20px 38px;text-align:center;color:var(--muted);font-size:.82rem}footer span{color:var(--rose)}
+    @media(max-width:680px){.hero{min-height:70vh;padding:72px 22px}.hero-message{line-height:1.75}main{padding:64px 14px 78px}.intro{margin-bottom:38px}.memory-group{margin:20px 0;padding:18px;border-radius:18px}.group-heading{display:block}.group-note{margin-top:7px}.photo-grid{grid-template-columns:1fr;gap:12px}.photo-card img{min-height:0;aspect-ratio:4/3}.last-moments .photo-grid{grid-template-columns:1fr}.letter{margin:48px auto 42px;border-radius:18px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.photo-card img,.scroll-link{transition:none}}
   </style>
 </head>
 <body>
-  <header class="hero" id="home">
+  <header class="hero">
     <div class="hero-inner">
-      <p class="eyebrow">To Amma, Nana &amp; Thammudu</p>
-      <h1>You are my first home<br>and my <em>forever.</em></h1>
-      <p class="hero-copy">Amma and Nana, you gave me roots. Thammudu, you gave me a lifetime of laughter and love. These memories are a little thank-you to the people who will always be home.</p>
+      <p class="eyebrow">A little love for Amma, Nana &amp; Thammudu</p>
+      <h1>My first home.<br>My <em>forever people.</em></h1>
+      <p class="hero-message">Some of the best parts of my life are the moments we have shared. This page is a small way to hold those memories close and remind you how deeply you are loved.</p>
+      <a class="scroll-link" href="#memories">Walk through our memories ↓</a>
     </div>
   </header>
-  <main>
-    <section class="memories" id="memories" aria-labelledby="memories-title">
-      <div class="section-inner">
-        <h2 class="section-heading" id="memories-title">Every moment, a little piece of home.</h2>
-        <p class="section-intro">Our family, our story, and all the love in between.</p>
-        <div class="photo-groups">
-          <div class="photo-group" role="group" aria-label="Family photos">
-            <span class="photo-group-title">Family group · 3, 1 &amp; 7</span>
-            <figure class="photo"><img src="IMG_20230325_202351.jpeg" alt="Family memory 3" loading="lazy"><figcaption>A family memory</figcaption></figure>
-            <figure class="photo"><img src="5802fa38-542d-4ea1-ae30-5ba2d0d5389f.jpeg" alt="Family memory 1" loading="lazy"><figcaption>Together, always</figcaption></figure>
-            <figure class="photo"><img src="IMG_6068.jpeg" alt="Family memory 7" loading="lazy"><figcaption>A special family moment</figcaption></figure>
-          </div>
-          <div class="photo-group" role="group" aria-label="Family photos">
-            <span class="photo-group-title">Family group · 5, 2 &amp; 8</span>
-            <figure class="photo"><img src="IMG_5471.jpeg" alt="Family memory 5" loading="lazy"><figcaption>A joyful moment</figcaption></figure>
-            <figure class="photo"><img src="d275b767-3d31-4da8-bfcd-4b2032113239.jpeg" alt="Family memory 2" loading="lazy"><figcaption>A treasured family day</figcaption></figure>
-            <figure class="photo"><img src="IMG_6076.jpeg" alt="Family memory 8" loading="lazy"><figcaption>A moment full of love</figcaption></figure>
-          </div>
-        </div>
-        <section class="more-memories" aria-labelledby="more-title">
-          <h3 id="more-title">More moments to treasure</h3>
-          <div class="more-grid">
-            <figure class="photo"><img src="IMG_5044.jpeg" alt="Family memory 4" loading="lazy"><figcaption>A favorite family moment</figcaption></figure>
-            <figure class="photo"><img src="IMG_5537.jpeg" alt="Family memory 6" loading="lazy"><figcaption>Time shared with family</figcaption></figure>
-          </div>
-        </section>
+  <main id="memories">
+    <div class="content">
+      <div class="intro">
+        <p class="eyebrow">Our family · Our story</p>
+        <h2>Every picture holds a little piece of us.</h2>
+        <p>Different days, familiar faces, and a love that has been there through it all. Here are some moments I will always keep in my heart.</p>
       </div>
-    </section>
+      <section class="memory-group" aria-labelledby="group-one-title">
+        <div class="group-heading"><div><p class="group-kicker">Memories · 01</p><h3 id="group-one-title">The moments that feel like home</h3></div><p class="group-note">A little collection of us, together.</p></div>
+        <div class="photo-grid">
+          <figure class="photo-card"><img src="IMG_20230325_202351.jpeg" alt="Family memory, photo 3" loading="lazy"></figure>
+          <figure class="photo-card"><img src="5802fa38-542d-4ea1-ae30-5ba2d0d5389f.jpeg" alt="Family memory, photo 1" loading="lazy"></figure>
+          <figure class="photo-card"><img src="IMG_6068.jpeg" alt="Family memory, photo 7" loading="lazy"></figure>
+        </div>
+      </section>
+      <section class="memory-group" aria-labelledby="group-two-title">
+        <div class="group-heading"><div><p class="group-kicker">Memories · 02</p><h3 id="group-two-title">The laughter I want to remember</h3></div><p class="group-note">More little pieces of our story.</p></div>
+        <div class="photo-grid">
+          <figure class="photo-card"><img src="IMG_5471.jpeg" alt="Family memory, photo 5" loading="lazy"></figure>
+          <figure class="photo-card"><img src="d275b767-3d31-4da8-bfcd-4b2032113239.jpeg" alt="Family memory, photo 2" loading="lazy"></figure>
+          <figure class="photo-card"><img src="IMG_6076.jpeg" alt="Family memory, photo 8" loading="lazy"></figure>
+        </div>
+      </section>
+      <section class="letter" aria-labelledby="letter-title">
+        <p class="eyebrow">From my heart</p>
+        <h3 id="letter-title">To the people who make life feel safe</h3>
+        <p>Amma and Nana, thank you for giving me more love and support than I could ever put into words. So much of who I am comes from the care, patience, and strength you have shown me.</p>
+        <p>Thammudu, having you beside me makes every ordinary day brighter. Thank you for the laughs, the memories, and the bond that will always be ours.</p>
+        <p>No matter where life takes us, you will always be my home. I love you more than this little page can say.</p>
+        <p class="signoff">Always, with all my love ♥</p>
+      </section>
+      <section class="last-moments" aria-labelledby="last-title">
+        <h3 id="last-title">And a couple more to keep</h3>
+        <div class="photo-grid">
+          <figure class="photo-card"><img src="IMG_5044.jpeg" alt="Family memory, photo 4" loading="lazy"></figure>
+          <figure class="photo-card"><img src="IMG_5537.jpeg" alt="Family memory, photo 6" loading="lazy"></figure>
+        </div>
+      </section>
+    </div>
   </main>
   <footer>Made with <span>♥</span> for Amma, Nana &amp; Thammudu.</footer>
 </body>
