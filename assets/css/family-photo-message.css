@@ -1,0 +1,27 @@
+/* Personal image overlay for the Amma & Nanna family profile card. */
+.member-card[data-member="family"]::after {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  right: 0;
+  left: 0;
+  display: grid;
+  height: 260px;
+  place-items: end center;
+  padding: 20px 12px;
+  background: linear-gradient(180deg, transparent 48%, #171a29b8 100%);
+  color: #fffdf8;
+  content: "I love you, Amma & Nanna";
+  font: italic 1.15rem "Playfair Display", Georgia, serif;
+  text-shadow: 0 2px 12px #0009;
+  pointer-events: none;
+}
+@media (max-width: 980px) {
+  .member-card[data-member="family"]::after { height: 290px; }
+}
+@media (max-width: 700px) {
+  .member-card[data-member="family"]::after { height: 230px; }
+}
+@media (max-width: 420px) {
+  .member-card[data-member="family"]::after { height: 175px; }
+}
