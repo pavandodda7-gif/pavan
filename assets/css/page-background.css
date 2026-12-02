@@ -1,0 +1,8 @@
+/* Use Pavan's portrait as a subtle, fixed page backdrop rather than repeating it in image cards. */
+body {
+  background-image: linear-gradient(rgba(247, 243, 233, 0.78), rgba(247, 243, 233, 0.78)), url("../../IMG_5471.jpeg") !important;
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
