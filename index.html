@@ -132,9 +132,67 @@ body:has(dialog[open]){overflow:hidden}
 .portrait-holder:not(.turned) .turn-print{top:auto;bottom:6px;background:#f3e8d2;color:#40341e;border-color:#e8d3a9;box-shadow:none}
 .portrait-holder .member-card-copy{padding-bottom:58px}
 .portrait-holder .card-arrow{display:none}
+
+html.cover-loading body{background:#10152c}html.cover-loading body>*:not(#welcome){visibility:hidden}html.cover-loading #welcome:not([open]){display:block;z-index:100;pointer-events:none}
+/* Opening sequence */
+#welcome{position:fixed;inset:0;width:100%;max-width:none;height:100vh;height:100dvh;max-height:none;margin:0;border:none;padding:0;overflow:auto;overscroll-behavior:contain;color:#fff9ed;background:#10152c}
+#welcome::backdrop{background:transparent}
+#welcome .sky-scene{position:relative;isolation:isolate;display:grid;place-items:center;min-height:100%;padding:max(38px,env(safe-area-inset-top)) 14px max(28px,env(safe-area-inset-bottom));overflow:hidden;background:radial-gradient(ellipse at 50% 32%,#6b5472aa,transparent 54%),linear-gradient(#090f24,#202c50 60%,#85586a 88%,#e39a68)}
+#night-sky{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
+.invitation{width:100%;text-align:center;display:flex;flex-direction:column;align-items:center;--size:min(40vw,27svh,235px)}
+.keepsakes{position:relative;width:var(--size);aspect-ratio: .78;perspective:950px;margin-bottom:clamp(34px,6vh,65px)}
+.print{position:absolute;inset:0;padding:5px;border-radius:50% 50% 8px 8px / 39% 39% 8px 8px;border:1px solid #f9d198;background:linear-gradient(135deg,#fff8dd,#bd8b4c 52%,#ffe7ab);box-shadow:0 14px 38px #070c21a6;transform-origin:50% 85%;transform:translateX(var(--offset,0%)) rotate(var(--angle,0deg)) scale(var(--scale,1));animation:unfold 1.4s cubic-bezier(.2,.8,.18,1) both}
+.print img{display:block;border-radius:inherit;width:100%;height:100%;object-fit:cover;object-position:center 30%;background:#29273a}
+.left-print{--offset:-61%;--angle:-13deg;--scale:.81}
+.right-print{--offset:61%;--angle:13deg;--scale:.81}
+.center-print{animation:arrive .85s ease-out both}
+.orbit{position:absolute;inset:-9% -24% -8%;border:1px solid #f2d39965;border-radius:50%;animation:orbit 32s linear infinite}
+.orbit:before,.orbit:after{content:'✦';position:absolute;color:#ffe4aa;font:26px/1 Georgia;text-shadow:0 0 16px #ffc253;left:50%;top:0;transform:translate(-50%,-50%)}
+.orbit:after{top:100%;font-size:15px}
+.seal{display:grid;place-items:center;position:absolute;bottom:-17px;left:calc(50% - 22px);width:44px;height:44px;border-radius:50%;background:linear-gradient(145deg,#fbdea1,#d99a54);border:2px solid #ffedbf;color:#412334;box-shadow:0 3px 12px #150f2477;font:27px Georgia;animation:arrive .7s .5s both}
+#welcome-title{font:500 min(10.4vw,10svh,96px)/1.15 var(--serif,Georgia);letter-spacing:-.045em;margin:0;color:#fff8e9;text-shadow:0 4px 28px #10142680;animation:arrive .95s .18s both}
+#welcome-title em{color:#ffdb94}
+.invitation p{margin:12px 0 0;font:500 clamp(16px,2vw,20px)/1.7 var(--sans,system-ui);color:#fff5e5;text-shadow:0 2px 7px #101427;animation:arrive .95s .32s both}
+.welcome-actions{display:grid;justify-items:center;margin-top:clamp(22px,4.3vh,46px);gap:6px;animation:arrive .85s .4s both}
+.welcome-actions button{cursor:pointer;font:600 1rem var(--sans,system-ui);min-height:48px;border:0;border-radius:60px}
+#enter-music{display:flex;align-items:center;gap:12px;padding:0 28px;min-height:56px;color:#21182a;background:linear-gradient(115deg,#fff0c3,#efbd73);box-shadow:0 8px 34px #170b2170,inset 0 0 0 1px #ffefc4;transition:transform .25s}
+#enter-music span{font-size:21px}
+#enter-music:hover{transform:translateY(-3px)}
+#enter-quiet{background:transparent;color:white;font-size:.9rem;font-weight:500;text-shadow:0 1px 5px #090e29;padding:0 14px}
+#enter-quiet:hover{text-decoration:underline}
+.welcome-actions button:focus-visible{outline:3px solid white;outline-offset:4px}
+#welcome.leaving{animation:depart .66s ease-in both;pointer-events:none}
+@keyframes unfold{0%,12%{transform:translateY(10%) rotateY(30deg) scale(.68);opacity:0}40%{opacity:1}}
+@keyframes arrive{from{transform:translateY(14px) scale(.965);opacity:0}to{transform:none;opacity:1}}
+@keyframes orbit{to{transform:rotate(360deg)}}
+@keyframes depart{to{opacity:0;transform:scale(1.075)}}
+@media(max-height:520px) and (orientation:landscape){#welcome .sky-scene{padding-block:14px}.invitation{display:grid;grid-template-columns:43% 57%;--size:min(17vw,44svh)}.keepsakes{grid-row:1/4;justify-self:center;margin:0}#welcome-title{font-size:min(6.2vw,11svh)}.welcome-actions{margin-top:12px}.invitation p{margin:6px 0 0}}
+@media(prefers-reduced-motion:reduce){#welcome,#welcome *{animation:none!important;transition:none!important}}
+
 </style>
 </head>
 <body>
+<script>if(!location.hash&&typeof HTMLDialogElement!=='undefined')document.documentElement.classList.add('cover-loading')</script>
+<dialog id="welcome" aria-labelledby="welcome-title">
+ <div class="sky-scene">
+  <canvas id="night-sky" aria-hidden="true"></canvas>
+  <div class="invitation">
+   <div class="keepsakes" aria-hidden="true">
+    <div class="orbit"></div>
+    <div class="print left-print"><img alt="" src="IMG_20230325_202351.jpeg"></div>
+    <div class="print right-print"><img alt="" src="IMG_6068.jpeg"></div>
+    <div class="print center-print"><img alt="" fetchpriority="high" src="5802fa38-542d-4ea1-ae30-5ba2d0d5389f.jpeg"></div>
+    <i class="seal">♡</i>
+   </div>
+   <h1 id="welcome-title">Our Little <em>World</em></h1>
+   <p lang="te">అమ్మా నాన్నా, మీరే నా ప్రపంచం.</p>
+   <div class="welcome-actions">
+    <button id="enter-music" type="button"><span aria-hidden="true">♫</span> Enter with music</button>
+    <button id="enter-quiet" type="button">Continue without music</button>
+   </div>
+  </div>
+ </div>
+</dialog>
   <a class="skip-link" href="#main">Skip to the memories</a>
   <header class="site-header" id="top">
     <a class="brand" href="#top" aria-label="Our Little World home"><span class="brand-mark" aria-hidden="true">♡</span><span>our little <b>world</b></span></a>
@@ -420,6 +478,87 @@ body:has(dialog[open]){overflow:hidden}
     card.addEventListener('pointermove',tilt,{passive:true});
     ['pointerleave','pointerup','pointercancel','click'].forEach(name=>card.addEventListener(name,reset));
   });
+})();
+</script>
+<script>
+(()=>{
+ const cover=document.getElementById('welcome');
+ document.documentElement.classList.remove('cover-loading');
+ if(!cover.showModal||location.hash)return;
+ const audio=document.getElementById('background-music');
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ let frame=0,closing=false;
+ function enter(withMusic){
+   if(closing)return;
+   closing=true;
+   if(withMusic&&audio.paused){
+     const toggle=document.querySelector('.music-toggle');
+     if(toggle)toggle.click();
+   }
+   cancelAnimationFrame(frame);
+   cover.classList.add('leaving');
+   const finish=()=>{
+     if(!cover.open)return;
+     cover.close();
+     document.getElementById('watch')?.focus({preventScroll:true});
+   };
+   if(reduced.matches)finish();else setTimeout(finish,680);
+ }
+ document.getElementById('enter-music').onclick=()=>enter(true);
+ document.getElementById('enter-quiet').onclick=()=>enter(false);
+ cover.addEventListener('cancel',e=>{e.preventDefault();enter(false)});
+ cover.showModal();
+ const canvas=document.getElementById('night-sky'),ctx=canvas.getContext('2d');
+ if(!ctx)return;
+ let w,h,last=-100;
+ const stars=Array.from({length:145},()=>[Math.random(),Math.random(),Math.random()*1.5+.4,Math.random()*6]);
+ const lights=Array.from({length:16},(_,i)=>[i%2===0?.04+Math.random()*.19:.77+Math.random()*.19,i/16,8+Math.random()*13,Math.random()*5]);
+ function paint(ms){
+   if(closing)return;
+   if(!reduced.matches)frame=requestAnimationFrame(paint);
+   if(ms-last<32)return;
+   last=ms;
+   const time=ms/1000;
+   ctx.clearRect(0,0,w,h);
+   for(const [x,y,r,phase] of stars){
+     ctx.fillStyle='rgba(255,235,193,'+(.5+.38*Math.sin(time*1.2+phase))+')';
+     ctx.beginPath();ctx.arc(w*x,y*h*.88,r*.72,0,Math.PI*2);ctx.fill();
+   }
+   for(const [x,start,size,phase] of lights){
+     const progress=(start+time*(.019+phase*.001))%1;
+     const s=size*Math.min(1,w/660+.17);
+     ctx.save();ctx.translate(x*w+Math.sin(time*.51+phase)*w*.022,h*(.99-progress*1.09));
+     ctx.rotate(Math.sin(time*.64+phase)*.12);
+     ctx.globalAlpha=Math.min(1,progress*7,(1-progress)*8)*.93;
+     const halo=ctx.createRadialGradient(0,0,0,0,0,s*3.1);
+     halo.addColorStop(0,'#ffb45e99');halo.addColorStop(1,'#ff983300');
+     ctx.fillStyle=halo;ctx.fillRect(-s*3.2,-s*3.2,s*6.4,s*6.4);
+     const paper=ctx.createLinearGradient(0,-s*.7,0,s*.65);
+     paper.addColorStop(0,'#d97748');paper.addColorStop(.7,'#ffcd73');paper.addColorStop(1,'#fff5c5');
+     ctx.fillStyle=paper;ctx.beginPath();ctx.moveTo(-s*.34,s*.62);ctx.lineTo(-s*.52,-s*.4);ctx.quadraticCurveTo(0,-s*.84,s*.52,-s*.4);ctx.lineTo(s*.34,s*.62);ctx.closePath();ctx.fill();
+     ctx.fillStyle='#fff8d9';ctx.beginPath();ctx.ellipse(0,s*.6,s*.33,s*.08,0,0,7);ctx.fill();ctx.restore();
+   }
+   for(let k=0;k<3;k++){
+     ctx.fillStyle=['#322b48','#1e213d','#10152c'][k];
+     ctx.beginPath();ctx.moveTo(0,h);
+     for(let x=0;x<=w+3;x+=3){
+       const f=x/w;
+       ctx.lineTo(x,h*(.825+.052*k+.037*Math.sin(7*f+k*3)+.018*Math.cos(15*f+k)+.006*Math.cos(45*f)));
+     }
+     ctx.lineTo(w,h);ctx.fill();
+   }
+ }
+ function resize(){
+   cancelAnimationFrame(frame);
+   const scale=Math.min(2,window.devicePixelRatio||1);
+   w=canvas.clientWidth;h=canvas.clientHeight;
+   canvas.width=w*scale;canvas.height=h*scale;ctx.setTransform(scale,0,0,scale,0,0);
+   last=-100;paint(performance.now());
+ }
+ const observer=new ResizeObserver(resize);
+ observer.observe(canvas);resize();
+ reduced.addEventListener?.('change',resize);
+ cover.addEventListener('close',()=>{observer.disconnect();cancelAnimationFrame(frame);reduced.removeEventListener?.('change',resize)},{once:true});
 })();
 </script>
 </body>
