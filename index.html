@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#171a29">
-  <meta name="description" content="Our Little World — a family story told in photographs, memories and love.">
-  <title>Our Little World — A Family Keepsake</title>
+  <meta name="description" content="Dodda Family — a family story told in photographs, memories and love.">
+  <title>Dodda Family — A Family Keepsake</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
@@ -143,10 +143,9 @@ html.cover-loading body{background:#10152c}html.cover-loading body>*:not(#welcom
 .keepsakes{position:relative;width:var(--size);aspect-ratio: .78;perspective:950px;margin-bottom:clamp(34px,6vh,65px)}
 .print{position:absolute;inset:0;padding:clamp(5px,1.5vw,9px);padding-bottom:clamp(18px,5vw,28px);border-radius:5px;border:1px solid #ffefcf;background:linear-gradient(150deg,#fffefa,#fff6e4);box-shadow:0 1px 2px #070c2199,0 14px 32px #070c2190;transform-origin:50% 85%;transform:translateX(var(--offset,0%)) rotate(var(--angle,0deg)) scale(var(--scale,1));animation:unfold 1.4s cubic-bezier(.2,.8,.18,1) both}
 .print img{display:block;border-radius:2px;width:100%;height:100%;object-fit:cover;object-position:center 30%;background:#29273a}
-.left-print,.right-print{inset:11% auto auto 0;width:100%;height:auto;aspect-ratio:1/1;box-sizing:border-box;padding:clamp(5px,1.5vw,9px);border-radius:50%;overflow:hidden;transform-origin:center;--scale:.72}
-.left-print img,.right-print img{border-radius:50%;object-fit:cover;object-position:50% 30%}
-.left-print{--offset:-83%}
-.right-print{--offset:83%}
+.left-print,.right-print{inset:11% auto auto 0;width:100%;height:auto;aspect-ratio:1;box-sizing:border-box;padding:clamp(5px,1.5vw,9px);border-radius:5px;overflow:hidden;transform-origin:center;--scale:.76}
+.left-print{--offset:-76%;--angle:-9deg}
+.right-print{--offset:76%;--angle:9deg}
 .center-print{animation:arrive .85s ease-out both}
 
 
@@ -186,8 +185,8 @@ html.cover-loading body{background:#10152c}html.cover-loading body>*:not(#welcom
     <div class="print center-print"><img alt="" fetchpriority="high" src="5802fa38-542d-4ea1-ae30-5ba2d0d5389f.jpeg"></div>
     <i class="seal">♡</i>
    </div>
-   <h1 id="welcome-title">Our Little <em>World</em></h1>
-   <p lang="te">అమ్మా నాన్నా, మీరే నా ప్రపంచం.</p>
+   <h1 id="welcome-title">Dodda <em>Family</em></h1>
+   <p>Our little world, in photographs.</p>
    <div class="welcome-actions">
     <button id="enter-music" type="button"><span aria-hidden="true">♫</span> Enter with music</button>
     <button id="enter-quiet" type="button">Continue without music</button>
@@ -197,7 +196,7 @@ html.cover-loading body{background:#10152c}html.cover-loading body>*:not(#welcom
 </dialog>
   <a class="skip-link" href="#main">Skip to the memories</a>
   <header class="site-header" id="top">
-    <a class="brand" href="#top" aria-label="Our Little World home"><span class="brand-mark" aria-hidden="true">♡</span><span>our little <b>world</b></span></a>
+    <a class="brand" href="#top" aria-label="Dodda Family home"><span class="brand-mark" aria-hidden="true">♡</span><span>Dodda <b>Family</b></span></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation"><span></span><span></span></button>
     <nav class="site-nav" id="site-nav" aria-label="Main navigation">
       <a href="#family">Our people</a><a href="#gallery">Memories</a><a href="#timeline">Our story</a><a href="#letters">Letters</a>
@@ -210,13 +209,13 @@ html.cover-loading body{background:#10152c}html.cover-loading body>*:not(#welcom
       <div class="hero-glow hero-glow-one" aria-hidden="true"></div><div class="hero-glow hero-glow-two" aria-hidden="true"></div>
       <div class="hero-content">
         <p class="eyebrow hero-eyebrow"><span></span> A family album by Pavan <span></span></p>
-        <h1 id="hero-title">Our Little<br><em>World.</em></h1>
+        <h1 id="hero-title">Dodda<br><em>Family</em></h1>
         <p class="hero-subtitle">Different hearts, one beautiful family.</p>
-        <p class="hero-description"><span lang="te">అమ్మా నాన్నా, మీరే నా ప్రపంచం.</span></p>
+        
         <div class="hero-actions"><button class="button button-gold" id="watch" type="button"><span aria-hidden="true">▶</span> Watch our story</button><a class="button" href="#family">Meet the family</a></div>
       </div>
       <div class="hero-collage" aria-label="A few favorite family photographs">
-        <figure class="hero-photo hero-photo-main"><img src="d275b767-3d31-4da8-bfcd-4b2032113239.jpeg" alt="Amma and Nanna together" fetchpriority="high"><figcaption>Amma &amp; Nanna ♡</figcaption></figure>
+        <figure class="hero-photo hero-photo-main"><img src="d275b767-3d31-4da8-bfcd-4b2032113239.jpeg" alt="Mom and Dad together" fetchpriority="high"><figcaption>Mom &amp; Dad ♡</figcaption></figure>
         <figure class="hero-photo hero-photo-small"><img src="5802fa38-542d-4ea1-ae30-5ba2d0d5389f.jpeg" alt="A cherished moment together"><span class="photo-sticker" aria-hidden="true">♡</span></figure>
         <div class="collage-note">together is<br>our favorite place</div>
       </div>
@@ -245,7 +244,7 @@ html.cover-loading body{background:#10152c}html.cover-loading body>*:not(#welcom
 
     <section class="surprise-section" id="surprise" aria-labelledby="surprise-title">
       <div class="surprise-card reveal"><div class="surprise-sparkle" aria-hidden="true">✧</div><p class="eyebrow">A small surprise, just for you</p><h2 id="surprise-title">There’s something beautiful about us.</h2><p>And it’s the way we keep showing up for each other.</p><button class="button button-gold" id="reveal-surprise" aria-controls="surprise-message" aria-expanded="false" type="button">Open your surprise ♡</button>
-      <div id="surprise-message" hidden><img loading="lazy" src="5802fa38-542d-4ea1-ae30-5ba2d0d5389f.jpeg" alt="Amma and Nanna"><p lang="te">నాకు ఎంత వయసొచ్చినా, మీ దగ్గర నేను ఎప్పటికీ చిన్నపిల్లాడినే.</p><p>Amma and Nanna, I made this little album so that even on the days we’re apart, we can sit together for a minute and look through our photos.</p><em>With love, Pavan</em></div></div>
+      <div id="surprise-message" hidden><img loading="lazy" src="5802fa38-542d-4ea1-ae30-5ba2d0d5389f.jpeg" alt="Mom and Dad"><p>No matter how old I get, I’ll always be your little boy.</p><p>Mom and Dad, I made this little album so that even on the days we’re apart, we can sit together for a minute and look through our photos.</p><em>With love, Pavan</em></div></div>
       <div class="heart-field" id="heart-field" aria-hidden="true"></div>
     </section>
 
@@ -256,7 +255,7 @@ html.cover-loading body{background:#10152c}html.cover-loading body>*:not(#welcom
 
     <section class="occasion-section" id="occasions" aria-labelledby="occasion-title"><div class="occasion-inner reveal"><div><p class="eyebrow">For every reason to celebrate</p><h2 id="occasion-title">The best gift is us.</h2><p>Here’s to all the little moments still waiting for us.</p></div><span class="occasion-heart" aria-hidden="true">♡</span></div></section>
   </main>
-  <footer class="site-footer"><a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true">♡</span><span>our little <b>world</b></span></a><p>With love, Pavan · <span id="year"></span></p><a href="#top" class="back-to-top">Back to the beginning ↑</a></footer>
+  <footer class="site-footer"><a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true">♡</span><span>Dodda <b>Family</b></span></a><p>With love, Pavan · <span id="year"></span></p><a href="#top" class="back-to-top">Back to the beginning ↑</a></footer>
 
   <audio id="background-music" src="birthday_song.html.mp3" loop preload="none"></audio>
   <dialog class="lightbox" id="lightbox" aria-label="Photo viewer"><button class="lightbox-close" type="button" aria-label="Close photo viewer">×</button><button class="lightbox-prev" type="button" aria-label="Previous photo">‹</button><div class="film-position"></div><div class="film-line"></div><figure><img class="lightbox-image" alt=""><figcaption class="lightbox-caption"></figcaption></figure><button class="lightbox-next" type="button" aria-label="Next photo">›</button><div class="film-tools"><button type="button" id="movie">Slideshow</button><button type="button" id="sound">Music off</button></div></dialog>
@@ -272,11 +271,13 @@ html.cover-loading body{background:#10152c}html.cover-loading body>*:not(#welcom
     parents.letter+=' '+extra.letter.replace(/^Amma & Nanna, /,'');
     album.members.splice(4,1);
  }
- mom.name='Amma';
- mom.letter=mom.letter.replace(/^Mom,/,'Amma,');
+ parents.name='Mom & Dad';
+ parents.letter=parents.letter.replace(/^Amma & Nanna, /,'Mom and Dad, ');
+ brother.name='Little Brother';
+ brother.letter=brother.letter.replace(/^Thammudu, /,'Little brother, ');
  pavan.relationship='Behind this album';
  pavan.message='I wanted us to have a place to come back to, one photograph at a time.';
- pavan.letter='A little reminder to myself. Put the phone down after the picture. Stay for the conversation, laugh with Thammudu, and make sure you get in the next photo with Amma and Nanna.';
+ pavan.letter='A little reminder to myself. Put the phone down after the picture. Stay for the conversation, laugh with your brother, and make sure you get in the next photo with Mom and Dad.';
 }
 </script>
 <script src="assets/js/app.js?v=0afdd62"></script>
