@@ -10,9 +10,84 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css">
-  <link rel="stylesheet" href="assets/css/page-background.css">
-  <script src="assets/js/data.js?v=0afdd62" defer></script>
-  <script src="assets/js/app.js?v=0afdd62" defer></script>
+<style>
+/* The album cover */
+body{background:var(--cream)}
+.hero{background:radial-gradient(ellipse at 78% 40%,#414056 0%,#22263b 40%,#111525 85%);min-height:clamp(650px,87svh,900px)}
+.hero h1{line-height:.99;margin:12px 0 22px}
+.hero-subtitle{margin:0 0 10px}.hero-description{font-size:1rem;color:#e6dece}
+.hero-collage{height:clamp(425px,38vw,570px)}
+.hero-photo-main{width:74%;height:86%;right:4%;border-bottom-width:35px;overflow:visible}
+.hero-photo-main img{object-position:50% 8%}
+.hero-photo-main figcaption{bottom:-30px;padding:0 4px;background:none;color:#44362e;text-align:center;line-height:24px}
+.hero-photo-small{width:39%;height:46%;bottom:5%;left:-1%;border-bottom-width:17px}
+.hero-photo-small img{object-position:center 20%}
+.collage-note{bottom:-4%;right:2%;font-size:1.12rem;transform:rotate(-4deg)}
+.hero-actions{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:28px}
+.hero-actions .button{margin:0;font-size:.9rem;gap:9px}
+.hero-actions a{color:#f7eedb;border:1px solid #ffffff45}
+.hero-actions a:hover{background:#ffffff12}
+.hero-eyebrow,.eyebrow{font-size:.75rem}
+.family-section,.letters-section{background:#faf6ee}
+.section{padding-block:clamp(55px,6.5vw,105px)}
+.member-card{display:flex;flex-direction:column;align-items:stretch;color:var(--ink)}
+.member-card img{height:auto;aspect-ratio:4/4.6;object-position:center 28%}
+.member-card-copy{display:block;padding:19px 18px 40px}
+.member-card-copy p,.letter-card p{font-size:.93rem;color:#5d5c69}
+.member-card-copy span{font-size:.72rem;color:#975547}
+.letter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.letter-card{border:1px solid #e9dfcd}
+.gallery-card{aspect-ratio:4/5;min-height:0}
+.gallery-card img{position:absolute;inset:0;min-height:0;object-position:50% 24%}
+.gallery-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.gallery-caption{position:absolute;inset:auto 0 0;padding:62px 14px 17px;background:linear-gradient(transparent,#101222e8);color:white}
+.gallery-caption strong{display:block;font:500 1.18rem/1.25 var(--serif)}
+.gallery-caption span{display:none}
+.filter-button{min-height:44px;font-size:.875rem}
+.timeline-item img{max-height:370px;object-position:center 23%}
+#surprise-message{border-top:1px solid #ccb58a;margin:26px auto 0;padding-top:22px;max-width:540px;font:1.15rem/1.7 var(--serif);animation:reveal .65s both}
+#surprise-message [lang]{color:#884e3e;font:600 1.15rem/1.8 var(--sans)}
+#surprise-message img{width:min(100%,310px);max-height:40svh;object-fit:contain}
+#surprise-message em{display:block;margin-top:12px}
+body:has(dialog[open]){overflow:hidden}
+.member-dialog,.letter-dialog{margin:0;max-height:88dvh}
+.member-dialog-content img{object-fit:contain;background:#f3ebdd}
+.dialog-close{background:var(--paper)}
+#lightbox{height:100dvh;overflow:hidden;margin:0;background:radial-gradient(ellipse at center,#303348,#101220 75%)}
+#lightbox figure{inset:74px 76px max(92px,calc(80px + env(safe-area-inset-bottom)));grid-template-rows:minmax(0,1fr) auto;align-items:center;touch-action:pan-y}
+#lightbox figure img{height:100%;width:100%;object-fit:contain}
+#lightbox figcaption{font:italic clamp(1.1rem,2.2vw,1.55rem)/1.25 var(--serif);text-align:center;color:#fff3d9}
+#lightbox .film-tools{position:absolute;inset:auto 0 max(20px,env(safe-area-inset-bottom));display:flex;gap:12px;align-items:center;justify-content:center}
+#lightbox .film-tools button{position:static;width:auto;height:44px;border-radius:24px;padding:0 17px;font:500 .9rem var(--sans)}
+#lightbox .film-tools button:first-child{background:var(--gold);color:#191925}
+#lightbox button{cursor:pointer}
+#lightbox .film-position{position:absolute;top:28px;left:24px;letter-spacing:.14em;color:var(--gold);font-size:.95rem}
+#lightbox .film-line{height:3px;background:var(--gold);position:absolute;inset:0 0 auto;transform-origin:left;transform:scaleX(0)}
+#lightbox.running .film-line{animation:elapsed 5.5s linear forwards}
+@keyframes elapsed{to{transform:scaleX(1)}}
+@keyframes drift{from{opacity:.4;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:no-preference){.hero-collage{animation:reveal .95s both}.hero-content{animation:reveal .7s both}#lightbox.running img{animation:drift 5.5s ease-out both}}
+@media(max-width:980px){.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-collage{height:390px}.hero{padding-inline:5vw}.site-header{gap:10px}.music-toggle{min-width:0}}
+@media(max-width:700px){
+.site-header{padding-inline:16px}.hero{padding:28px 18px 48px;gap:22px;min-height:auto}
+.hero h1{font-size:clamp(3.7rem,16vw,5.7rem);margin:12px 0}
+.hero-subtitle{font-size:1rem}.hero-description{font-size:.91rem;line-height:1.5}
+.hero-collage{height:clamp(290px,84vw,405px);max-width:400px}
+.hero-photo-main{right:5%;width:68%;height:86%;border-width:6px 6px 30px}
+.hero-photo-main figcaption{bottom:-27px;font-size:.78rem}
+.hero-photo-small{left:2%;bottom:3%;height:51%;width:40%;border-width:5px 5px 16px}
+.hero-actions{justify-content:center;gap:9px;margin-top:20px}.hero-actions .button{padding:0 16px}
+.hero-scroll{display:none}.collage-note{font-size:.95rem;bottom:-6%}
+.letter-grid{grid-template-columns:1fr}.member-card-copy{padding:13px 12px 35px}.member-card-copy p{font-size:.86rem}
+.gallery-caption strong{font-size:1rem}.gallery-caption{padding:40px 10px 12px}
+#lightbox figure{inset:76px 10px max(100px,calc(92px + env(safe-area-inset-bottom)))}
+#lightbox .lightbox-prev,#lightbox .lightbox-next{top:auto;bottom:max(20px,env(safe-area-inset-bottom));transform:none}
+#lightbox .lightbox-prev{left:10px}#lightbox .lightbox-next{right:10px}
+#lightbox .film-tools{gap:6px;inset-inline:55px}#lightbox .film-tools button{font-size:.8rem;padding-inline:10px}
+.music-toggle{min-height:44px;min-width:44px;justify-content:center}
+}
+@media(max-width:365px){.member-grid,.gallery-grid{grid-template-columns:1fr}.hero-actions .button{font-size:.8rem;padding-inline:12px}}
+</style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to the memories</a>
@@ -29,14 +104,14 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-glow hero-glow-one" aria-hidden="true"></div><div class="hero-glow hero-glow-two" aria-hidden="true"></div>
       <div class="hero-content">
-        <p class="eyebrow hero-eyebrow"><span></span> A keepsake made with love <span></span></p>
+        <p class="eyebrow hero-eyebrow"><span></span> A family album by Pavan <span></span></p>
         <h1 id="hero-title">Our Little<br><em>World.</em></h1>
         <p class="hero-subtitle">Different hearts, one beautiful family.</p>
-        <p class="hero-description">A home for the faces, moments, and little things that mean everything. Made for us, and for all the love we share.</p>
-        <a class="button button-gold" href="#family">Enter our memories <span aria-hidden="true">↓</span></a>
+        <p class="hero-description"><span lang="te">అమ్మా నాన్నా, మీరే నా ప్రపంచం.</span></p>
+        <div class="hero-actions"><button class="button button-gold" id="watch" type="button"><span aria-hidden="true">▶</span> Watch our story</button><a class="button" href="#family">Meet the family</a></div>
       </div>
       <div class="hero-collage" aria-label="A few favorite family photographs">
-        <figure class="hero-photo hero-photo-main"><img src="d275b767-3d31-4da8-bfcd-4b2032113239.jpeg" alt="Amma and Nanna together" fetchpriority="high"><figcaption>I love you, Amma &amp; Nanna</figcaption></figure>
+        <figure class="hero-photo hero-photo-main"><img src="d275b767-3d31-4da8-bfcd-4b2032113239.jpeg" alt="Amma and Nanna together" fetchpriority="high"><figcaption>Amma &amp; Nanna ♡</figcaption></figure>
         <figure class="hero-photo hero-photo-small"><img src="5802fa38-542d-4ea1-ae30-5ba2d0d5389f.jpeg" alt="A cherished moment together"><span class="photo-sticker" aria-hidden="true">♡</span></figure>
         <div class="collage-note">together is<br>our favorite place</div>
       </div>
@@ -46,7 +121,7 @@
     <section class="section family-section" id="family" aria-labelledby="family-title">
       <div class="section-heading reveal"><p class="eyebrow">The ones who make it ours</p><h2 id="family-title">My favorite people.</h2><p>Every face holds a thousand stories. Start with someone you love.</p></div>
       <div class="member-grid" id="member-grid" aria-live="polite"></div>
-      <p class="edit-hint">Personalize names and messages in <code>assets/js/data.js</code>.</p>
+
     </section>
 
     <section class="gallery-section" id="gallery" aria-labelledby="gallery-title">
@@ -60,11 +135,12 @@
     <section class="section timeline-section" id="timeline" aria-labelledby="timeline-title">
       <div class="section-heading reveal"><p class="eyebrow">Then, now, always</p><h2 id="timeline-title">Our story, in little chapters.</h2><p>Life is made of ordinary days that become our favorite memories.</p></div>
       <div class="timeline" id="timeline-list"></div>
-      <p class="edit-hint">Add real dates and moments in <code>assets/js/data.js</code>.</p>
+
     </section>
 
     <section class="surprise-section" id="surprise" aria-labelledby="surprise-title">
-      <div class="surprise-card reveal"><div class="surprise-sparkle" aria-hidden="true">✧</div><p class="eyebrow">A small surprise, just for you</p><h2 id="surprise-title">There’s something beautiful about us.</h2><p>And it’s the way we keep showing up for each other.</p><button class="button button-gold" id="surprise-button" type="button">Send a little love <span aria-hidden="true">♡</span></button></div>
+      <div class="surprise-card reveal"><div class="surprise-sparkle" aria-hidden="true">✧</div><p class="eyebrow">A small surprise, just for you</p><h2 id="surprise-title">There’s something beautiful about us.</h2><p>And it’s the way we keep showing up for each other.</p><button class="button button-gold" id="reveal-surprise" aria-controls="surprise-message" aria-expanded="false" type="button">Open your surprise ♡</button>
+      <div id="surprise-message" hidden><img loading="lazy" src="5802fa38-542d-4ea1-ae30-5ba2d0d5389f.jpeg" alt="Amma and Nanna"><p lang="te">నాకు ఎంత వయసొచ్చినా, మీ దగ్గర నేను ఎప్పటికీ చిన్నపిల్లాడినే.</p><p>Amma and Nanna, I made this little album so that even on the days we’re apart, we can sit together for a minute and look through our photos.</p><em>With love, Pavan</em></div></div>
       <div class="heart-field" id="heart-field" aria-hidden="true"></div>
     </section>
 
@@ -75,12 +151,81 @@
 
     <section class="occasion-section" id="occasions" aria-labelledby="occasion-title"><div class="occasion-inner reveal"><div><p class="eyebrow">For every reason to celebrate</p><h2 id="occasion-title">The best gift is us.</h2><p>Here’s to all the little moments still waiting for us.</p></div><span class="occasion-heart" aria-hidden="true">♡</span></div></section>
   </main>
-  <footer class="site-footer"><a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true">♡</span><span>our little <b>world</b></span></a><p>Made with all my heart, for my favorite people.</p><a href="#top" class="back-to-top">Back to the beginning ↑</a></footer>
+  <footer class="site-footer"><a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true">♡</span><span>our little <b>world</b></span></a><p>With love, Pavan · <span id="year"></span></p><a href="#top" class="back-to-top">Back to the beginning ↑</a></footer>
 
   <audio id="background-music" src="birthday_song.html.mp3" loop preload="none"></audio>
-  <dialog class="lightbox" id="lightbox" aria-label="Photo viewer"><button class="lightbox-close" type="button" aria-label="Close photo viewer">×</button><button class="lightbox-prev" type="button" aria-label="Previous photo">‹</button><img class="lightbox-image" alt=""><button class="lightbox-next" type="button" aria-label="Next photo">›</button><p class="lightbox-caption"></p></dialog>
+  <dialog class="lightbox" id="lightbox" aria-label="Photo viewer"><button class="lightbox-close" type="button" aria-label="Close photo viewer">×</button><button class="lightbox-prev" type="button" aria-label="Previous photo">‹</button><div class="film-position"></div><div class="film-line"></div><figure><img class="lightbox-image" alt=""><figcaption class="lightbox-caption"></figcaption></figure><button class="lightbox-next" type="button" aria-label="Next photo">›</button><div class="film-tools"><button type="button" id="movie">Slideshow</button><button type="button" id="sound">Music off</button></div></dialog>
   <dialog class="member-dialog" id="member-dialog" aria-labelledby="member-dialog-name"><button class="dialog-close" type="button" aria-label="Close profile">×</button><div class="member-dialog-content"></div></dialog>
   <dialog class="letter-dialog" id="letter-dialog" aria-labelledby="letter-dialog-title"><button class="dialog-close" type="button" aria-label="Close letter">×</button><article class="letter-reading"></article></dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="assets/js/data.js?v=0afdd62"></script>
+<script>
+{
+ const album=window.FAMILY_GIFT;
+ const [mom,parents,brother,pavan,extra]=album.members;
+ if(extra && parents.name===extra.name){
+    parents.letter+=' '+extra.letter.replace(/^Amma & Nanna, /,'');
+    album.members.splice(4,1);
+ }
+ mom.name='Amma';
+ mom.letter=mom.letter.replace(/^Mom,/,'Amma,');
+ pavan.relationship='Behind this album';
+ pavan.message='I wanted us to have a place to come back to, one photograph at a time.';
+ pavan.letter='A little reminder to myself. Put the phone down after the picture. Stay for the conversation, laugh with Thammudu, and make sure you get in the next photo with Amma and Nanna.';
+}
+</script>
+<script src="assets/js/app.js?v=0afdd62"></script>
+<script>
+(()=>{
+ const get=s=>document.querySelector(s);
+ const box=get('#lightbox'), next=get('.lightbox-next'), previous=get('.lightbox-prev');
+ const movie=get('#movie'),sound=get('#sound'),music=get('.music-toggle'),audio=get('#background-music');
+ const images=()=>[...document.querySelectorAll('.gallery-card:not([hidden]) img')];
+ const photo=box.querySelector('img'),position=get('.film-position');
+ let timer=0,playing=false,startedMusic=false,touch;
+ function update(){
+   const list=images(),i=list.findIndex(img=>img.src===photo.src);
+   position.textContent=(i+1)+' / '+list.length;
+   const cap=get('.lightbox-caption');
+   if(i>=0)cap.textContent=list[i].alt;
+   movie.textContent=playing?'Pause':'Slideshow';
+   sound.textContent=audio.paused?'Music off':'Music on';
+   sound.setAttribute('aria-pressed',String(!audio.paused));
+ }
+ function schedule(){
+   clearTimeout(timer);box.classList.remove('running');update();
+   if(!box.open||!playing)return;
+   void box.offsetWidth;box.classList.add('running');
+   timer=setTimeout(()=>{if(box.open && playing)next.click()},5500);
+ }
+ movie.onclick=()=>{playing=!playing;schedule()};
+ sound.onclick=()=>music.click();
+ for(const event of ['play','pause'])audio.addEventListener(event,update);
+ get('#watch').onclick=()=>{
+   get('[data-filter="all"]').click();
+   get('.gallery-card').click();
+   playing=true;startedMusic=audio.paused;
+   if(startedMusic)music.click();
+   schedule();
+ };
+ document.querySelectorAll('.gallery-card').forEach(card=>card.addEventListener('click',schedule));
+ for(const button of [previous,next])button.addEventListener('click',schedule);
+ document.addEventListener('keydown',e=>{if(box.open && ['ArrowRight','ArrowLeft'].includes(e.key))schedule()});
+ box.addEventListener('close',()=>{
+    playing=false;clearTimeout(timer);box.classList.remove('running');
+    if(startedMusic&&!audio.paused)music.click();
+    startedMusic=false;
+ });
+ box.addEventListener('touchstart',e=>{touch=e.touches.length===1?e.touches[0]:null},{passive:true});
+ box.addEventListener('touchend',e=>{
+    if(!touch)return;
+    const end=e.changedTouches[0],diff=end.clientX-touch.clientX;
+    if(Math.abs(diff)>48 && Math.abs(diff)>Math.abs(end.clientY-touch.clientY)*1.4)(diff<0?next:previous).click();
+    touch=null;
+ },{passive:true});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(timer);else if(box.open)schedule()});
+ document.querySelectorAll('.reveal').forEach(item=>item.classList.add('is-visible'));
+})();
+</script>
 </body>
 </html>
