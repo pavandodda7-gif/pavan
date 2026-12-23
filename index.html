@@ -143,8 +143,10 @@ html.cover-loading body{background:#10152c}html.cover-loading body>*:not(#welcom
 .keepsakes{position:relative;width:var(--size);aspect-ratio: .78;perspective:950px;margin-bottom:clamp(34px,6vh,65px)}
 .print{position:absolute;inset:0;padding:clamp(5px,1.5vw,9px);padding-bottom:clamp(18px,5vw,28px);border-radius:5px;border:1px solid #ffefcf;background:linear-gradient(150deg,#fffefa,#fff6e4);box-shadow:0 1px 2px #070c2199,0 14px 32px #070c2190;transform-origin:50% 85%;transform:translateX(var(--offset,0%)) rotate(var(--angle,0deg)) scale(var(--scale,1));animation:unfold 1.4s cubic-bezier(.2,.8,.18,1) both}
 .print img{display:block;border-radius:2px;width:100%;height:100%;object-fit:cover;object-position:center 30%;background:#29273a}
-.left-print{--offset:-61%;--angle:-13deg;--scale:.81}
-.right-print{--offset:61%;--angle:13deg;--scale:.81}
+.left-print,.right-print{inset:11% auto auto 0;width:100%;height:auto;aspect-ratio:1/1;box-sizing:border-box;padding:clamp(5px,1.5vw,9px);border-radius:50%;overflow:hidden;transform-origin:center;--scale:.72}
+.left-print img,.right-print img{border-radius:50%;object-fit:cover;object-position:50% 30%}
+.left-print{--offset:-83%}
+.right-print{--offset:83%}
 .center-print{animation:arrive .85s ease-out both}
 
 
