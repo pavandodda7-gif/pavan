@@ -190,6 +190,41 @@ html.cover-loading body{background:#10152c}html.cover-loading body>*:not(#welcom
 @keyframes glint{0%,18%{background-position:100% 0}68%,100%{background-position:0 0}}
 @keyframes portraitIn{from{opacity:0;transform:translateZ(-350px) rotateX(28deg)}}
 @media(max-height:520px) and (orientation:landscape){#welcome .invitation{--size:min(16vw,42svh)}}
+
+/* Album illumination */
+#main>section{position:relative;isolation:isolate}
+#main .hero,#main .gallery-section{background:radial-gradient(ellipse at 76% 43%,#173a55,transparent 48%),radial-gradient(ellipse at 12% 115%,#153151,transparent 52%),#040916;color:#fff9ee}
+#main .hero:after{height:11%;background:linear-gradient(transparent,#040916)}
+.album-light{position:absolute;inset:0 0 auto;height:min(100%,720px);width:100%;z-index:-1;overflow:hidden;pointer-events:none}
+.hero .album-light{height:100%}
+.album-light svg{display:block;width:100%;height:100%}
+.album-light.paper{height:280px;opacity:.48;mask-image:linear-gradient(black 60%,transparent)}
+.album-light.paper svg{opacity:.65}
+.album-light .spark{position:absolute;width:var(--d);height:var(--d);border-radius:50%;background:currentColor;color:#ffda8a;box-shadow:0 0 8px currentColor;opacity:.65}
+.album-light .spark:nth-child(3n){color:#8adfff}
+.album-light .spark:nth-child(8n){clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);scale:3}
+.hero-collage:before,.hero-collage:after{content:"";position:absolute;pointer-events:none;z-index:-1;inset:7% -17%;border-radius:50%;border:1px solid #ffda9066;rotate:-32deg;box-shadow:0 0 24px #e8bc5c12,inset 0 0 28px #ffc06710}
+.hero-collage:after{inset:2% -12%;border-color:#8adaff55;rotate:-41deg}
+.hero h1 em{background:linear-gradient(110deg,#edbe77 30%,#fff4d3 50%,#efbf73 70%);background-size:240% 100%;background-clip:text;-webkit-background-clip:text;color:transparent}
+.hero .hero-content{text-shadow:0 2px 15px #02081e}
+#main .section-heading:before{content:"✦";display:block;width:120px;margin:0 auto 12px;color:#c3954d;font-size:21px;line-height:24px;background:linear-gradient(90deg,transparent,currentColor 38%,transparent 38% 62%,currentColor 62%,transparent) center/100% 1px no-repeat}
+#gallery .section-heading:before{color:#ffda92}
+@media(max-width:760px){.hero .album-light{top:24%;height:76%}.album-light.paper{opacity:.25}.hero-collage:before{inset:8% -9%}}
+@media(prefers-reduced-motion:no-preference){
+ .hero h1 em{animation:glint 7s infinite}
+ #main .hero-content{animation:albumRise .95s both}
+ #main .hero-collage{animation:albumTurn 1.3s cubic-bezier(.19,.77,.19,1) both}
+ #welcome[open]:not(.leaving)~#main .hero :is(.hero-content,.hero-collage){animation-play-state:paused}
+ .album-light .spark{animation:ember var(--speed) var(--delay) infinite alternate ease-in-out}
+ .album-light svg{animation:waveDrift 10s ease-in-out infinite alternate;transform-origin:center}
+ .album-light .streak{animation:sweep 8s linear infinite}
+ .album-light:not(.lit) *{animation-play-state:paused}
+ @keyframes albumRise{from{opacity:0;transform:translateY(32px)}}
+ @keyframes albumTurn{from{opacity:0;transform:perspective(950px) translateY(45px) rotateY(-25deg) scale(.84)}}
+ @keyframes ember{from{opacity:.12;transform:translate(-7px,14px)}to{opacity:.96;transform:translate(8px,-24px)}}
+ @keyframes waveDrift{from{transform:scale(1.05)}to{transform:scale(1.15,1.09) translateY(-2%)}}
+ @keyframes sweep{to{stroke-dashoffset:-1100}}
+}
 </style>
 </head>
 <body>
@@ -604,6 +639,38 @@ html.cover-loading body{background:#10152c}html.cover-loading body>*:not(#welcom
  observer.observe(canvas);resize();
  reduced.addEventListener?.('change',resize);
  cover.addEventListener('close',()=>{observer.disconnect();cancelAnimationFrame(frame);reduced.removeEventListener?.('change',resize)},{once:true});
+})();
+</script>
+
+<script>
+(()=>{
+ const observer='IntersectionObserver' in window?new IntersectionObserver(entries=>{
+   for(const item of entries)item.target.classList.toggle('lit',item.isIntersecting);
+ }):null;
+ for(const [i,section] of document.querySelectorAll('#main>section').entries()){
+   const hero=section.matches('.hero'),paper=!hero&&!section.matches('#gallery');
+   const panel=document.createElement('div');
+   panel.className='album-light'+(paper?' paper':'');
+   panel.setAttribute('aria-hidden','true');
+   const id='ribbon-'+i, color=paper?'#b68131':'#ffcd79';
+   let paths='';
+   for(let n=-16;n<=16;n++){
+     const d=hero?
+       'M-80 '+(410+n*4)+' C220 '+(725-n*8)+' 470 '+(375+n*9)+' 690 '+(300-n*3)+' S1010 '+(45+n*10)+' 1290 '+(280-n*8):
+       'M-40 '+(205+n*6)+' C170 '+(-120-n*4)+' 280 '+(460+n*6)+' 605 390 S1050 '+(-160+n*10)+' 1250 '+(180+n*6);
+     paths+='<path d="'+d+'" opacity="'+(.12+.38*(1-Math.abs(n)/16)**3)+'"/>';
+     if(!paper&&n===0)paths+='<path class="streak" d="'+d+'" pathLength="1000" stroke-dasharray="54 1046" stroke-width="2.4"/>';
+   }
+   panel.innerHTML='<svg viewBox="0 0 1200 600" preserveAspectRatio="none" focusable="false"><defs><linearGradient id="'+id+'"><stop stop-color="'+(paper?color:'#75d9ff')+'"/><stop offset=".24" stop-color="'+color+'" stop-opacity=".06"/><stop offset=".5" stop-color="'+color+'" stop-opacity="'+(hero ? .75 : 0)+'"/><stop offset=".75" stop-color="'+color+'" stop-opacity=".12"/><stop offset="1" stop-color="'+color+'"/></linearGradient></defs><g fill="none" stroke="url(#'+id+')">'+paths+'</g></svg>';
+   if(!paper)for(let j=0;j<88;j++){
+     const dot=document.createElement('i');
+     dot.className='spark';
+     dot.style.cssText='left:'+Math.random()*100+'%;top:'+Math.random()*100+'%;--d:'+(1+Math.random()*2.2)+'px;--speed:'+(3+Math.random()*6)+'s;--delay:-'+Math.random()*9+'s';
+     panel.append(dot);
+   }
+   section.prepend(panel);
+   if(observer)observer.observe(panel);else panel.classList.add('lit');
+ }
 })();
 </script>
 </body>
