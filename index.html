@@ -225,6 +225,32 @@ html.cover-loading body{background:#10152c}html.cover-loading body>*:not(#welcom
  @keyframes waveDrift{from{transform:scale(1.05)}to{transform:scale(1.15,1.09) translateY(-2%)}}
  @keyframes sweep{to{stroke-dashoffset:-1100}}
 }
+
+/* Celestial portrait and illuminated chapter ornaments */
+.hero .hero-glow-one{background:#287dff;opacity:.34}
+.hero .hero-glow-two{background:#008eff;opacity:.31}
+.hero-collage:before,.hero-collage:after{display:none}
+.album-halo{position:absolute;z-index:-1;pointer-events:none;width:148%;height:148%;left:-24%;top:-24%;overflow:visible;background:radial-gradient(ellipse,#efad504d 12%,#ffbd512c 36%,transparent 58%)}
+.album-halo .beacon{filter:drop-shadow(0 0 5px #ffc75c)}
+.album-halo .orbit{transform-origin:300px 300px}
+#main .section-heading:before{display:none}
+.chapter-vine{display:block;width:clamp(155px,24vw,235px);height:auto;margin:0 auto 10px;overflow:visible;color:#a36a24}
+#gallery .chapter-vine{color:#ffda90}
+.chapter-vine path{stroke-linecap:round;stroke-linejoin:round}
+.hero .album-light:before,#gallery .album-light:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 70% 54%,#167ef248,transparent 41%),radial-gradient(ellipse at 99% 90%,#eda34640,transparent 32%)}
+.hero .album-light svg{filter:brightness(1.55)}
+@media(max-width:760px){.album-halo{width:132%;left:-16%;height:132%;top:-16%}}
+@media(prefers-reduced-motion:no-preference){
+ .hero:has(.lit) .orbit{animation:celestial 32s linear infinite}
+ .hero:has(.lit) .orbit.cold{animation:celestial 48s linear infinite reverse}
+ .hero:has(.lit) .beacon{animation:beaconGlow 2.8s ease-in-out infinite alternate}
+ .chapter-vine.drawing .stem{animation:traceVine 1.6s ease-out both}
+ .chapter-vine.drawing .leaf{animation:openLeaf .7s var(--wait) both;transform-box:fill-box;transform-origin:bottom center}
+ @keyframes celestial{to{transform:rotate(360deg)}}
+ @keyframes beaconGlow{from{opacity:.48}to{opacity:1}}
+ @keyframes traceVine{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+ @keyframes openLeaf{from{opacity:0;transform:scale(.15)}to{opacity:1;transform:none}}
+}
 </style>
 </head>
 <body>
@@ -671,6 +697,37 @@ html.cover-loading body{background:#10152c}html.cover-loading body>*:not(#welcom
    section.prepend(panel);
    if(observer)observer.observe(panel);else panel.classList.add('lit');
  }
+})();
+</script>
+
+<script>
+(()=>{
+ const collage=document.querySelector('.hero-collage');
+ const star='<path d="M0 -14 Q1 -1 10 0 Q1 1 0 14 Q-1 1 -10 0 Q-1 -1 0 -14" fill="currentColor"/>';
+ let ticks='';
+ for(let i=0;i<120;i++){
+   const major=i%10===0;
+   ticks+='<path transform="rotate('+i*3+' 300 300)" d="M300 67v'+(major?10:3)+'" stroke="#ffd690" opacity="'+(major ? .85 : .48)+'"/>';
+ }
+ collage.insertAdjacentHTML('afterbegin',
+   '<svg class="album-halo" aria-hidden="true" viewBox="0 0 600 600" fill="none">'+
+   '<defs><linearGradient id="haloEdge" x2="1" y2="1"><stop stop-color="#ffe19b"/><stop offset=".45" stop-color="#d39938" stop-opacity=".18"/><stop offset=".77" stop-color="#ffdc92"/><stop offset="1" stop-color="#ffdf95" stop-opacity=".1"/></linearGradient></defs>'+
+   '<circle cx="300" cy="300" r="222" stroke="url(#haloEdge)" stroke-width="1.6"/>'+ticks+
+   '<g class="orbit" color="#fff2b8"><path d="M78 300A222 222 0 0 1 300 78" stroke="url(#haloEdge)" stroke-width="2"/><g class="beacon" transform="translate(300 78)">'+star+'</g><circle cx="78" cy="300" r="3" fill="#ffc978"/></g>'+
+   '<g transform="rotate(-32 300 300) translate(0 144) scale(1 .52)"><circle cx="300" cy="300" r="286" stroke="#8adfff" opacity=".48"/><g class="orbit cold"><circle cx="300" cy="300" r="278" stroke="#9ae0ff" stroke-width="2" stroke-dasharray="1 10" stroke-linecap="round"/><circle cx="586" cy="300" r="5" fill="#b3f4ff" transform="translate(0 -270) scale(1 1.9)"/></g></g>'+
+   '<g class="beacon" color="#ffe4a3" transform="translate(110 145)">'+star+'</g><g class="beacon" color="#a8edff" transform="translate(480 452) scale(.7)">'+star+'</g></svg>');
+ let sprig='<path class="stem" stroke="currentColor" pathLength="1" stroke-dasharray="1" d="M108 24 Q72 8 9 28"/>';
+ for(let j=0;j<7;j++){
+   const t=(j+1)/8,x=108-72*t-27*t*t,y=24-32*t+36*t*t;
+   sprig+='<g transform="translate('+x+' '+y+') rotate('+(j%2?-31:27)+')"><path class="leaf" style="--wait:'+(j*.11)+'s" d="M0 0Q-7 -7 -17 0Q-8 6 0 0Z" stroke="currentColor" fill="currentColor" fill-opacity=".22"/></g>';
+ }
+ const observer='IntersectionObserver' in window?new IntersectionObserver(entries=>{
+   for(const entry of entries)if(entry.isIntersecting){entry.target.classList.add('drawing');observer.unobserve(entry.target)}
+ }):null;
+ document.querySelectorAll('#main .section-heading').forEach(heading=>{
+   heading.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" class="chapter-vine" viewBox="0 0 240 42" fill="none">'+sprig+'<g transform="translate(240 0) scale(-1 1)">'+sprig+'</g><g transform="translate(120 22)">'+star+'</g></svg>');
+   observer?.observe(heading.firstElementChild);
+ });
 })();
 </script>
 </body>
