@@ -289,6 +289,24 @@ body,.site-footer,#main{background:#000;color:var(--ink)}
  .star-map.east .pulse{animation-delay:-2s}
  @keyframes starPulse{from{opacity:.32}to{opacity:1}}
 }
+
+/* Gold stardust around the main album title */
+#hero-title{position:relative;width:fit-content;isolation:isolate}
+#hero-title em{filter:drop-shadow(0 2px 5px #000)}
+.hero-content .hero-subtitle,.hero-content .hero-eyebrow{text-shadow:0 1px 4px #000,0 0 10px #000}
+.title-galaxy{position:absolute;left:50%;top:51%;width:226%;aspect-ratio:1;transform:translate(-50%,-50%) rotate(-21deg) scaleY(.64);pointer-events:none;z-index:-1}
+.title-galaxy canvas{position:absolute;inset:0;width:100%;height:100%}
+.title-galaxy:before{content:'';position:absolute;inset:0;background:radial-gradient(circle,#21110455 8%,#a455132b 30%,#ec9f361a 35%,transparent 66%)}
+.title-galaxy:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 36% 38% at center,#050200ed 0%,#0c05029c 47%,transparent 90%);transform:scaleY(1.1)}
+.title-galaxy i{position:absolute;width:var(--size);height:var(--size);border-radius:50%;background:#fffae3;box-shadow:0 0 5px 2px #ffc862,0 0 21px 5px #ee7e13b0;transform:scaleY(1.56)}
+.title-galaxy i:after{content:'';position:absolute;inset:35% -700%;background:linear-gradient(90deg,transparent,#fff3bc,transparent)}
+@media(max-width:760px){#hero-title{margin-inline:auto}.title-galaxy{width:min(239%,132vw)}}
+@media(prefers-reduced-motion:no-preference){
+ .title-galaxy canvas{animation:galaxySpin 62s linear infinite}
+ .title-galaxy i{animation:starPulse 2.4s var(--phase) ease-in-out infinite alternate}
+ .hero:not(:has(.lit)) .title-galaxy *,#welcome[open]~#main .title-galaxy *{animation-play-state:paused}
+ @keyframes galaxySpin{to{transform:rotate(360deg)}}
+}
 </style>
 </head>
 <body>
@@ -826,6 +844,46 @@ body,.site-footer,#main{background:#000;color:var(--ink)}
  document.addEventListener('visibilitychange',reset);
  reduced.addEventListener?.('change',reset);
  reset();
+})();
+</script>
+
+<script>
+(()=>{
+ const title=document.getElementById('hero-title');
+ const sky=document.createElement('span'),field=document.createElement('canvas');
+ sky.className='title-galaxy';sky.setAttribute('aria-hidden','true');
+ field.width=field.height=innerWidth<760?860:1240;
+ const ctx=field.getContext('2d');if(!ctx)return;
+ const scale=field.width/1000;
+ ctx.setTransform(scale,0,0,scale,field.width/2,field.height/2);
+ ctx.globalCompositeOperation='lighter';
+ let seed=392;
+ function rand(){seed=(1664525*seed+1013904223)>>>0;return seed/4294967296}
+ const colors=['#ffc068','#ff922e','#ffdc99','#fff4d4'];
+ for(let i=0;i<32000;i++){
+   const u=rand(),r=125+u*364;
+   const spread=(rand()+rand()+rand()-1.5)*(i%4? .52:2.8);
+   const a=u*4.8+(i%3)*Math.PI*2/3+spread;
+   const x=r*Math.cos(a),y=r*Math.sin(a);
+   const weight=Math.sin(u*Math.PI)**1.65;
+   const size=i%29===0?2+rand()*1.6:.45+rand()*1.65;
+   if(i%13===0){
+     const radius=5+rand()*28;
+     const haze=ctx.createRadialGradient(x,y,0,x,y,radius);
+     haze.addColorStop(0,'#ff962d');haze.addColorStop(1,'transparent');
+     ctx.globalAlpha=weight*.11;ctx.fillStyle=haze;
+     ctx.fillRect(x-radius,y-radius,2*radius,2*radius);
+   }
+   ctx.fillStyle=colors[i%4];ctx.globalAlpha=weight*(.1+.8*rand());
+   ctx.fillRect(x,y,size,size);
+ }
+ sky.append(field);
+ for(const [x,y,s] of [[18,44,3],[30,24,2],[56,17,3],[83,37,4],[79,65,2],[61,81,2],[24,72,3]]){
+   const star=document.createElement('i');
+   star.style.cssText='left:'+x+'%;top:'+y+'%;--size:'+s+'px;--phase:-'+rand()*5+'s';
+   sky.append(star);
+ }
+ title.prepend(sky);
 })();
 </script>
 </body>
